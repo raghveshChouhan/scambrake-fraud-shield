@@ -18,6 +18,8 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
   const [result, setResult] = useState<ScamAnalysisResult | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
 
+  const [scanRunId, setScanRunId] = useState(0);
+
   const runScan = async (textToScan: string) => {
     const cleaned = textToScan.trim();
     if (!cleaned) {
@@ -31,6 +33,7 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
 
     const analysis = await analyzeScamInput({ text: cleaned });
     setResult(analysis);
+    setScanRunId((prev) => prev + 1);
     setIsScanning(false);
   };
 
@@ -68,6 +71,8 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
               id="home-quick-scan"
               rows={4}
               value={inputText}
+              aria-invalid={Boolean(validationError)}
+              aria-describedby={validationError ? 'home-quick-scan-error' : undefined}
               onChange={(e) => {
                 setInputText(e.target.value);
                 if (validationError) setValidationError(null);
@@ -76,7 +81,7 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
               className="w-full rounded-2xl border border-slate-300 bg-slate-50/70 px-4 py-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700 transition-colors"
             />
             {validationError && (
-              <p role="alert" className="mt-2 text-sm font-medium text-red-700">
+              <p id="home-quick-scan-error" role="alert" className="mt-2 text-sm font-medium text-red-700">
                 {validationError}
               </p>
             )}
@@ -85,7 +90,7 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* 3 Sample Chips */}
             <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-slate-500">
+              <span className="block text-xs font-medium text-slate-600">
                 Try an example to see how it works:
               </span>
               <div className="flex flex-wrap gap-2">
@@ -120,7 +125,7 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
             {isScanning ? (
               <ResultSkeleton />
             ) : result ? (
-              <ResultCard result={result} onNotify={onNotify} />
+              <ResultCard key={scanRunId} result={result} onNotify={onNotify} />
             ) : null}
           </div>
         )}

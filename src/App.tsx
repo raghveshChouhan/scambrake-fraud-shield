@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Toast } from './components/Toast';
 import { TopNav } from './components/TopNav';
 import { ScamStoreProvider } from './context/ScamStoreContext';
@@ -14,6 +15,7 @@ import { StaySafeView } from './views/StaySafeView';
 function ScamBrakeShell() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [aiPrefillText, setAiPrefillText] = useState('');
+  const [aiPrefillKey, setAiPrefillKey] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -35,6 +37,7 @@ function ScamBrakeShell() {
   const handleScanWithAi = useCallback(
     (prefillText: string) => {
       setAiPrefillText(prefillText);
+      setAiPrefillKey((prev) => prev + 1);
       navigateTo('ai-detector');
     },
     [navigateTo]
@@ -42,16 +45,27 @@ function ScamBrakeShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-700 focus:text-white focus:font-semibold"
+      >
+        Skip to main content
+      </a>
+
       <TopNav activeTab={activeTab} onSelectTab={navigateTo} />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 focus:outline-none"
+      >
         {activeTab === 'home' && <HomeView onNavigate={navigateTo} onNotify={notify} />}
         {activeTab === 'how-to-use' && <HowToUseView onNavigate={navigateTo} />}
         {activeTab === 'check-number' && (
           <CheckNumberView onScanWithAi={handleScanWithAi} onNotify={notify} />
         )}
         {activeTab === 'ai-detector' && (
-          <AiDetectorView initialText={aiPrefillText} onNotify={notify} />
+          <AiDetectorView key={aiPrefillKey} initialText={aiPrefillText} onNotify={notify} />
         )}
         {activeTab === 'report-scam' && (
           <ReportScamView
@@ -64,7 +78,7 @@ function ScamBrakeShell() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
           <p>ScamBrake is an AI aid, not a legal verdict. When in doubt, call 1930.</p>
           <div className="flex items-center gap-4">
             <a
@@ -92,8 +106,10 @@ function ScamBrakeShell() {
 
 export default function App() {
   return (
-    <ScamStoreProvider>
-      <ScamBrakeShell />
-    </ScamStoreProvider>
+    <ErrorBoundary>
+      <ScamStoreProvider>
+        <ScamBrakeShell />
+      </ScamStoreProvider>
+    </ErrorBoundary>
   );
 }

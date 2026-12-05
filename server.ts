@@ -1,8 +1,8 @@
 import 'dotenv/config';
-import express from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { GoogleGenAI, Type } from '@google/genai';
 import { analyzeWithFallback } from './src/lib/fallbackAnalyzer.ts';
 import type { ScamAnalysisResult } from './src/types/scam.ts';
@@ -64,7 +64,32 @@ const RESPONSE_SCHEMA = {
   ],
 };
 
-function sanitizeAnalysisResult(raw: unknown, fallbackText: string, hasImage: boolean): ScamAnalysisResult {
+function normalizeWhatsappLines(raw: string): string {
+  const lines = raw
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length === 3) {
+    return lines.join('\n');
+  }
+  if (lines.length > 3) {
+    return lines.slice(0, 3).join('\n');
+  }
+  const defaults = [
+    'Never share an OTP, bank password, or UPI PIN with anyone.',
+    'Verify directly with your official bank app or call 1930 if unsure.',
+  ];
+  while (lines.length < 3) {
+    lines.push(defaults[lines.length - 1] ?? defaults[0]);
+  }
+  return lines.slice(0, 3).join('\n');
+}
+
+export function sanitizeAnalysisResult(
+  raw: unknown,
+  fallbackText: string,
+  hasImage: boolean
+): ScamAnalysisResult {
   if (!raw || typeof raw !== 'object') {
     return analyzeWithFallback(fallbackText, hasImage);
   }
@@ -94,8 +119,13 @@ function sanitizeAnalysisResult(raw: unknown, fallbackText: string, hasImage: bo
     ? obj.redFlags
         .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
         .map((item) => ({
-          label: typeof item.label === 'string' && item.label.trim() ? item.label.trim() : 'Warning Sign',
-          severity: (item.severity === 'high' || item.severity === 'medium' || item.severity === 'low'
+          label:
+            typeof item.label === 'string' && item.label.trim()
+              ? item.label.trim()
+              : 'Warning Sign',
+          severity: (item.severity === 'high' ||
+          item.severity === 'medium' ||
+          item.severity === 'low'
             ? item.severity
             : 'medium') as 'high' | 'medium' | 'low',
           explanation:
@@ -104,6 +134,11 @@ function sanitizeAnalysisResult(raw: unknown, fallbackText: string, hasImage: bo
               : 'Verify this detail through an official channel before acting.',
         }))
     : [];
+
+  const whatsappRaw =
+    typeof obj.whatsappWarning === 'string' && obj.whatsappWarning.trim()
+      ? obj.whatsappWarning.trim()
+      : 'Careful: Please verify this message before clicking links or paying.\nNever share an OTP or UPI PIN with anyone.\nCall 1930 immediately if you suspect fraud.';
 
   return {
     riskScore: Math.max(0, Math.min(100, Math.round(riskScoreNum))),
@@ -121,16 +156,33 @@ function sanitizeAnalysisResult(raw: unknown, fallbackText: string, hasImage: bo
         ? obj.nextStep.trim()
         : 'Pause and confirm through an official bank or service app before responding.',
     summary: obj.summary.trim(),
-    whatsappWarning:
-      typeof obj.whatsappWarning === 'string' && obj.whatsappWarning.trim()
-        ? obj.whatsappWarning.trim()
-        : 'Careful: Please verify this message before clicking links or paying.\nNever share an OTP or UPI PIN with anyone.\nCall 1930 immediately if you suspect fraud.',
+    whatsappWarning: normalizeWhatsappLines(whatsappRaw),
   };
 }
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
+  app.disable('x-powered-by');
+
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
+
   app.use(express.json({ limit: '8mb' }));
+
+  app.get('/api/ai-status', (_req, res) => {
+    const apiKey = process.env.GEMINI_API_KEY;
+    const active = Boolean(apiKey && apiKey.trim() && apiKey !== 'MY_GEMINI_API_KEY');
+    res.json({
+      ok: true,
+      active,
+      mode: active ? 'gemini' : 'fallback',
+      model: 'gemini-2.5-flash',
+    });
+  });
 
   app.post('/api/analyze', async (req, res) => {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -144,7 +196,9 @@ async function startServer() {
       imageBase64.length <= 7_000_000;
 
     if (!text && !hasValidImage) {
-      res.status(400).json({ error: 'Please enter a message, number, link, or upload a screenshot.' });
+      res.status(400).json({
+        error: 'Please enter a message, number, link, or upload a screenshot.',
+      });
       return;
     }
 
@@ -164,7 +218,9 @@ async function startServer() {
         },
       });
 
-      const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [];
+      const parts: Array<
+        { text: string } | { inlineData: { mimeType: string; data: string } }
+      > = [];
       if (hasValidImage) {
         parts.push({
           inlineData: {
@@ -182,7 +238,7 @@ async function startServer() {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 14000);
 
-      const responsePromise = ai.models.generateContent({
+      const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
         contents: { parts },
         config: {
@@ -192,8 +248,6 @@ async function startServer() {
           abortSignal: controller.signal,
         },
       });
-
-      const response = await responsePromise;
       clearTimeout(timeoutId);
 
       const rawText = (response.text ?? '').trim();
@@ -208,6 +262,24 @@ async function startServer() {
       res.json(analyzeWithFallback(text, hasValidImage));
     }
   });
+
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (err && typeof err === 'object' && 'type' in err && err.type === 'entity.too.large') {
+      res.status(413).json({ error: 'Uploaded data is too large. Please keep screenshots under 5 MB.' });
+      return;
+    }
+    if (err instanceof SyntaxError) {
+      res.status(400).json({ error: 'Invalid JSON request body.' });
+      return;
+    }
+    next(err);
+  });
+
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -231,4 +303,9 @@ async function startServer() {
   });
 }
 
-startServer();
+const isDirectEntry =
+  Boolean(process.argv[1]) && pathToFileURL(process.argv[1]).href === import.meta.url;
+
+if (isDirectEntry && process.env.NODE_ENV !== 'test') {
+  void startServer();
+}

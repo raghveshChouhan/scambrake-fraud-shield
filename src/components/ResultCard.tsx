@@ -10,7 +10,7 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useScamStore } from '../context/ScamStoreContext';
 import { inferIdentifierType } from '../lib/scamStore';
 import type { RedFlag, ScamAnalysisResult } from '../types/scam';
@@ -27,21 +27,15 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
   const [published, setPublished] = useState(false);
   const [manualIdentifier, setManualIdentifier] = useState('');
   const [showManualInput, setShowManualInput] = useState(false);
-
   const [animatedScore, setAnimatedScore] = useState(0);
+  const baseId = useId();
 
   useEffect(() => {
-    setExpandedFlags({ 0: true });
-    setCopied(false);
-    setPublished(false);
-    setManualIdentifier('');
-    setShowManualInput(false);
-
     const frame = requestAnimationFrame(() => {
       setAnimatedScore(result.riskScore);
     });
     return () => cancelAnimationFrame(frame);
-  }, [result]);
+  }, [result.riskScore]);
 
   const effectiveIdentifier = result.extractedIdentifier.trim() || manualIdentifier.trim();
   const existingCommunityMatch = effectiveIdentifier
@@ -61,14 +55,14 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
         ? {
             ringStroke: '#D97706',
             ringTrack: '#FEF3C7',
-            scoreText: 'text-amber-700',
-            badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+            scoreText: 'text-amber-800',
+            badgeBg: 'bg-amber-50 text-amber-900 border-amber-200',
             Icon: AlertTriangle,
           }
         : {
             ringStroke: '#15803D',
             ringTrack: '#DCFCE7',
-            scoreText: 'text-green-700',
+            scoreText: 'text-green-800',
             badgeBg: 'bg-green-50 text-green-800 border-green-200',
             Icon: ShieldCheck,
           };
@@ -81,14 +75,20 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
     setExpandedFlags((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
-  const getFlagPillStyle = (severity: RedFlag['severity']) => {
+  const getFlagPillStyle = (severity: RedFlag['severity'], isOpen: boolean) => {
     if (severity === 'high') {
-      return 'bg-red-50 text-red-800 border-red-200 hover:bg-red-100/70';
+      return isOpen
+        ? 'bg-red-100 text-red-900 border-red-300'
+        : 'bg-red-50 text-red-800 border-red-200 hover:bg-red-100/80';
     }
     if (severity === 'medium') {
-      return 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100/70';
+      return isOpen
+        ? 'bg-amber-100 text-amber-950 border-amber-300'
+        : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100/80';
     }
-    return 'bg-green-50 text-green-800 border-green-200 hover:bg-green-100/70';
+    return isOpen
+      ? 'bg-green-100 text-green-900 border-green-300'
+      : 'bg-green-50 text-green-800 border-green-200 hover:bg-green-100/80';
   };
 
   const handleCopyWhatsApp = async () => {
@@ -106,7 +106,9 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
-      document.execCommand('copy');
+      if (typeof document.execCommand === 'function') {
+        document.execCommand('copy');
+      }
       document.body.removeChild(textarea);
     }
     setCopied(true);
@@ -153,7 +155,11 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
         <div className="flex flex-col sm:flex-row sm:items-center gap-5">
           {/* Animated Risk Score Ring */}
           <div className="flex items-center gap-4 shrink-0">
-            <div className="relative w-24 h-24 flex items-center justify-center shrink-0">
+            <div
+              role="img"
+              aria-label={`Risk score ${result.riskScore} out of 100, ${result.verdict}`}
+              className="relative w-24 h-24 flex items-center justify-center shrink-0"
+            >
               <svg className="w-24 h-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
                 <circle
                   cx="50"
@@ -177,10 +183,12 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className={`text-2xl font-bold tabular-nums leading-none ${verdictStyles.scoreText}`}>
+                <span
+                  className={`text-2xl font-bold tabular-nums leading-none ${verdictStyles.scoreText}`}
+                >
                   {result.riskScore}
                 </span>
-                <span className="text-[11px] font-medium text-slate-500 mt-1">out of 100</span>
+                <span className="text-[11px] font-medium text-slate-600 mt-1">out of 100</span>
               </div>
             </div>
           </div>
@@ -195,13 +203,11 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
                 <span>{result.verdict}</span>
               </span>
 
-              <span className="text-sm font-semibold text-slate-800">
-                {result.scamCategory}
-              </span>
+              <span className="text-sm font-semibold text-slate-800">{result.scamCategory}</span>
             </div>
 
             {effectiveIdentifier && (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-slate-700">
                 Detected identifier:{' '}
                 <span className="font-mono-data font-medium text-slate-900 break-all">
                   {effectiveIdentifier}
@@ -229,42 +235,53 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
         <p className="mt-4 text-base text-slate-700 leading-relaxed">{result.summary}</p>
       </div>
 
-      {/* Expandable Red Flags */}
+      {/* Expandable Red Flag Pill Badges */}
       {result.redFlags.length > 0 && (
         <div className="p-5 sm:p-6 border-b border-slate-100 space-y-3">
           <h3 className="text-sm font-semibold text-slate-900">
-            Warning Signs Found (tap any item to read why)
+            Warning Signs Found (tap any pill to read why)
           </h3>
+
+          <div className="flex flex-wrap gap-2">
+            {result.redFlags.map((flag, idx) => {
+              const isOpen = Boolean(expandedFlags[idx]);
+              const panelId = `${baseId}-flag-${idx}`;
+              return (
+                <button
+                  key={`${flag.label}-${idx}`}
+                  type="button"
+                  onClick={() => toggleFlag(idx)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-full border inline-flex items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${getFlagPillStyle(
+                    flag.severity,
+                    isOpen
+                  )}`}
+                >
+                  <span>{flag.label}</span>
+                  {isOpen ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="space-y-2">
             {result.redFlags.map((flag, idx) => {
               const isOpen = Boolean(expandedFlags[idx]);
+              if (!isOpen) return null;
+              const panelId = `${baseId}-flag-${idx}`;
               return (
-                <div key={`${flag.label}-${idx}`} className="rounded-xl overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => toggleFlag(idx)}
-                    aria-expanded={isOpen}
-                    className={`w-full min-h-[44px] px-4 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${getFlagPillStyle(
-                      flag.severity
-                    )}`}
-                  >
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold">
-                      <span className="capitalize text-xs font-medium opacity-80">
-                        [{flag.severity}]
-                      </span>
-                      <span>{flag.label}</span>
-                    </span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    )}
-                  </button>
-                  {isOpen && (
-                    <p className="px-4 py-2.5 text-sm text-slate-700 bg-slate-50 border border-t-0 border-slate-200 rounded-b-xl -mt-1">
-                      {flag.explanation}
-                    </p>
-                  )}
+                <div
+                  key={`${flag.label}-detail-${idx}`}
+                  id={panelId}
+                  className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700"
+                >
+                  <span className="font-semibold text-slate-900">{flag.label}: </span>
+                  <span>{flag.explanation}</span>
                 </div>
               );
             })}
@@ -285,7 +302,7 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
         {showManualInput && !result.extractedIdentifier && (
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <label
-              htmlFor="manual-publish-id"
+              htmlFor={`${baseId}-manual-id`}
               className="block text-sm font-medium text-slate-800"
             >
               No phone number, UPI ID, or link was found automatically. Type the suspicious
@@ -293,7 +310,7 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
             </label>
             <div className="flex flex-col sm:flex-row gap-2">
               <input
-                id="manual-publish-id"
+                id={`${baseId}-manual-id`}
                 type="text"
                 value={manualIdentifier}
                 onChange={(e) => setManualIdentifier(e.target.value)}
@@ -364,7 +381,7 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
           >
             <div className="space-y-0.5">
               <p className="text-sm font-bold">Already paid or shared an OTP?</p>
-              <p className="text-xs sm:text-sm text-red-100">
+              <p className="text-xs sm:text-sm text-red-50">
                 Act within the first hour to help freeze the transfer.
               </p>
             </div>
@@ -380,7 +397,7 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
                 href="https://cybercrime.gov.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-red-700 border border-red-400 text-white font-semibold text-sm inline-flex items-center gap-1.5 hover:bg-red-800 transition-colors whitespace-nowrap"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-red-700 border border-red-300 text-white font-semibold text-sm inline-flex items-center gap-1.5 hover:bg-red-800 transition-colors whitespace-nowrap"
               >
                 <span>Report at cybercrime.gov.in</span>
                 <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />

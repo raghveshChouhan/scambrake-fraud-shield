@@ -1,5 +1,5 @@
 import { ImagePlus, ScanSearch, Trash2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ResultCard } from '../components/ResultCard';
 import { ResultSkeleton } from '../components/ResultSkeleton';
 import { analyzeScamInput, SAMPLE_PRESETS } from '../lib/constants';
@@ -17,14 +17,9 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
   const [imageMimeType, setImageMimeType] = useState<string | undefined>(undefined);
   const [isScanning, setIsScanning] = useState(false);
   const [result, setResult] = useState<ScamAnalysisResult | null>(null);
+  const [scanRunId, setScanRunId] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    if (initialText) {
-      setText(initialText);
-    }
-  }, [initialText]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -80,6 +75,7 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
     });
 
     setResult(analysis);
+    setScanRunId((prev) => prev + 1);
     setIsScanning(false);
   };
 
@@ -120,6 +116,8 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
             id="detector-textarea"
             rows={4}
             value={text}
+            aria-invalid={Boolean(errorMsg)}
+            aria-describedby={errorMsg ? 'detector-form-error' : undefined}
             onChange={(e) => {
               setText(e.target.value);
               if (errorMsg) setErrorMsg(null);
@@ -131,7 +129,7 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
 
         {/* Screenshot Upload */}
         <div className="space-y-2">
-          <label className="block text-sm font-semibold text-slate-800">
+          <label htmlFor="detector-screenshot-input" className="block text-sm font-semibold text-slate-800">
             Or upload a screenshot (optional)
           </label>
           {!imagePreview ? (
@@ -161,7 +159,7 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
               />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-slate-900">Screenshot ready to scan</p>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Your image is only used for this scan and is never stored.
                 </p>
               </div>
@@ -178,7 +176,7 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
         </div>
 
         {errorMsg && (
-          <p role="alert" className="text-sm font-medium text-red-700">
+          <p id="detector-form-error" role="alert" className="text-sm font-medium text-red-700">
             {errorMsg}
           </p>
         )}
@@ -186,7 +184,7 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
         {/* Presets + Scan Button */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-slate-100">
           <div className="space-y-1.5">
-            <span className="block text-xs font-medium text-slate-500">Try a sample scam:</span>
+            <span className="block text-xs font-medium text-slate-600">Try a sample scam:</span>
             <div className="flex flex-wrap gap-2">
               {SAMPLE_PRESETS.map((preset) => (
                 <button
@@ -214,7 +212,7 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
       </form>
 
       {isScanning && <ResultSkeleton />}
-      {!isScanning && result && <ResultCard result={result} onNotify={onNotify} />}
+      {!isScanning && result && <ResultCard key={scanRunId} result={result} onNotify={onNotify} />}
     </div>
   );
 }

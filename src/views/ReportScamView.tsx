@@ -123,6 +123,8 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
             id="report-identifier"
             type="text"
             value={identifier}
+            aria-invalid={Boolean(errorMsg && !identifier.trim())}
+            aria-describedby={errorMsg ? 'report-form-error' : undefined}
             onChange={(e) => {
               setIdentifier(e.target.value);
               if (errorMsg) setErrorMsg(null);
@@ -164,6 +166,8 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
             id="report-description"
             rows={4}
             value={description}
+            aria-invalid={Boolean(errorMsg && !description.trim())}
+            aria-describedby={errorMsg ? 'report-form-error' : undefined}
             onChange={(e) => {
               setDescription(e.target.value);
               if (errorMsg) setErrorMsg(null);
@@ -175,7 +179,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
 
         {/* Optional screenshot preview only — NOT stored */}
         <div className="space-y-2">
-          <label className="block text-sm font-semibold text-slate-800">
+          <label htmlFor="report-screenshot-input" className="block text-sm font-semibold text-slate-800">
             Optional screenshot (preview only, not stored)
           </label>
           {!screenshotPreview ? (
@@ -205,7 +209,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
               />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-slate-900">Preview attached</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Only your text report is saved; this image stays in your browser memory only.
                 </p>
               </div>
@@ -222,7 +226,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
         </div>
 
         {errorMsg && (
-          <p role="alert" className="text-sm font-medium text-red-700">
+          <p id="report-form-error" role="alert" className="text-sm font-medium text-red-700">
             {errorMsg}
           </p>
         )}

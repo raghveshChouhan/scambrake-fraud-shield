@@ -83,7 +83,7 @@ export function analyzeWithFallback(rawText: string, hasImage = false): ScamAnal
 
   // Pattern 3: OTP / PIN / CVV request
   if (/(otp|upi pin|enter.*pin|share.*pin|cvv|password|mpin|card number)/i.test(lower)) {
-    score += 40;
+    score += 45;
     if (scamCategory === 'General Suspicious Message') {
       scamCategory = 'OTP / PIN Theft';
     }

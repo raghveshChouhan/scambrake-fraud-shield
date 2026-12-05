@@ -1,5 +1,5 @@
 import { Menu, PhoneCall, ShieldCheck, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { NavTab } from '../types/scam';
 
 interface TopNavProps {
@@ -19,6 +19,17 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string }> = [
 
 export function TopNav({ activeTab, onSelectTab }: TopNavProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const handleNav = (tab: NavTab) => {
     onSelectTab(tab);
