@@ -3,21 +3,50 @@ import { useRef, useState } from 'react';
 import { useScamStore } from '../context/ScamStoreContext';
 import { SCAM_CATEGORIES } from '../lib/constants';
 import { inferIdentifierType } from '../lib/scamStore';
+import { validateIdentifier, type ValidationMode } from '../lib/validation';
 
 interface ReportScamViewProps {
   onNotify: (message: string) => void;
   onViewCommunity: () => void;
 }
 
+const REPORT_TYPES: Array<{ id: ValidationMode; label: string; placeholder: string }> = [
+  {
+    id: 'auto',
+    label: 'Auto (Phone / UPI / Link)',
+    placeholder: 'e.g. +91 98765 43210, scammer@okaxis, or fake-bank.in',
+  },
+  {
+    id: 'phone',
+    label: 'Phone Number',
+    placeholder: 'Enter 10-digit phone number (e.g. +91 98765 43210)',
+  },
+  {
+    id: 'upi',
+    label: 'UPI ID',
+    placeholder: 'Enter UPI ID (e.g. scammer@okaxis)',
+  },
+  {
+    id: 'url',
+    label: 'Website Link',
+    placeholder: 'Enter website link (e.g. fake-bank.in)',
+  },
+];
+
 export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProps) {
   const { addReport } = useScamStore();
+  const [identifierMode, setIdentifierMode] = useState<ValidationMode>('auto');
   const [identifier, setIdentifier] = useState('');
   const [category, setCategory] = useState(SCAM_CATEGORIES[0]);
   const [description, setDescription] = useState('');
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [identifierError, setIdentifierError] = useState<string | null>(null);
   const [submittedNotice, setSubmittedNotice] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const activeConfig =
+    REPORT_TYPES.find((item) => item.id === identifierMode) ?? REPORT_TYPES[0];
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -42,22 +71,41 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
     }
   };
 
+  const handleIdentifierChange = (nextValue: string) => {
+    setIdentifier(nextValue);
+    if (
+      identifierMode === 'phone' &&
+      nextValue.trim() &&
+      !/^[+\d\s()-]+$/.test(nextValue.trim())
+    ) {
+      setIdentifierError(
+        'Invalid input: phone number can only contain digits, spaces, dashes, or +91.'
+      );
+    } else {
+      setIdentifierError(null);
+    }
+    if (errorMsg) setErrorMsg(null);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanedId = identifier.trim();
+    const idCheck = validateIdentifier(identifier, identifierMode);
+    if (!idCheck.valid) {
+      setIdentifierError(idCheck.error ?? 'Invalid input.');
+      setErrorMsg(idCheck.error ?? 'Invalid input.');
+      return;
+    }
+
     const cleanedDesc = description.trim();
-
-    if (!cleanedId) {
-      setErrorMsg('Please enter the scam phone number, UPI ID, or website link.');
-      return;
-    }
-    if (!cleanedDesc) {
-      setErrorMsg('Please write a short description of what happened.');
+    if (cleanedDesc.length < 10) {
+      setErrorMsg('Please write a short description of what happened (at least 10 characters).');
       return;
     }
 
+    setIdentifierError(null);
     setErrorMsg(null);
-    const identifierType = inferIdentifierType(cleanedId);
+    const cleanedId = identifier.trim();
+    const identifierType = idCheck.detectedType ?? inferIdentifierType(cleanedId);
     const { incremented } = addReport({
       identifier: cleanedId,
       identifierType,
@@ -112,26 +160,70 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
         onSubmit={handleSubmit}
         className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"
       >
+        {/* Identifier Type Selector */}
+        <div className="space-y-2">
+          <span className="block text-sm font-semibold text-slate-800">
+            What type of scam detail are you reporting?
+          </span>
+          <div role="group" aria-label="Identifier type" className="flex flex-wrap gap-2">
+            {REPORT_TYPES.map((typeOption) => {
+              const isActive = identifierMode === typeOption.id;
+              return (
+                <button
+                  key={typeOption.id}
+                  type="button"
+                  onClick={() => {
+                    setIdentifierMode(typeOption.id);
+                    setIdentifierError(null);
+                    setErrorMsg(null);
+                  }}
+                  aria-pressed={isActive}
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${
+                    isActive
+                      ? 'bg-blue-700 border-blue-700 text-white font-semibold'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {typeOption.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div>
           <label
             htmlFor="report-identifier"
             className="block text-sm font-semibold text-slate-800 mb-1.5"
           >
-            Phone number, UPI ID, or website link
+            {identifierMode === 'auto'
+              ? 'Phone number, UPI ID, or website link'
+              : activeConfig.label}
           </label>
           <input
             id="report-identifier"
-            type="text"
+            type={identifierMode === 'phone' ? 'tel' : 'text'}
+            inputMode={identifierMode === 'phone' ? 'tel' : 'text'}
             value={identifier}
-            aria-invalid={Boolean(errorMsg && !identifier.trim())}
-            aria-describedby={errorMsg ? 'report-form-error' : undefined}
-            onChange={(e) => {
-              setIdentifier(e.target.value);
-              if (errorMsg) setErrorMsg(null);
-            }}
-            placeholder="e.g. +91 98765 43210, scammer@okaxis, or fake-bank.in"
-            className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+            aria-invalid={Boolean(identifierError)}
+            aria-describedby={identifierError ? 'report-identifier-error' : undefined}
+            onChange={(e) => handleIdentifierChange(e.target.value)}
+            placeholder={activeConfig.placeholder}
+            className={`w-full min-h-[48px] px-4 py-3 rounded-xl border bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${
+              identifierError
+                ? 'border-red-400 focus:ring-red-600'
+                : 'border-slate-300 focus:ring-blue-700'
+            }`}
           />
+          {identifierError && (
+            <p
+              id="report-identifier-error"
+              role="alert"
+              className="mt-1.5 text-sm font-medium text-red-700"
+            >
+              {identifierError}
+            </p>
+          )}
         </div>
 
         <div>
@@ -166,7 +258,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
             id="report-description"
             rows={4}
             value={description}
-            aria-invalid={Boolean(errorMsg && !description.trim())}
+            aria-invalid={Boolean(errorMsg && description.trim().length < 10)}
             aria-describedby={errorMsg ? 'report-form-error' : undefined}
             onChange={(e) => {
               setDescription(e.target.value);
@@ -179,7 +271,10 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
 
         {/* Optional screenshot preview only — NOT stored */}
         <div className="space-y-2">
-          <label htmlFor="report-screenshot-input" className="block text-sm font-semibold text-slate-800">
+          <label
+            htmlFor="report-screenshot-input"
+            className="block text-sm font-semibold text-slate-800"
+          >
             Optional screenshot (preview only, not stored)
           </label>
           {!screenshotPreview ? (
@@ -225,7 +320,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
           )}
         </div>
 
-        {errorMsg && (
+        {errorMsg && errorMsg !== identifierError && (
           <p id="report-form-error" role="alert" className="text-sm font-medium text-red-700">
             {errorMsg}
           </p>

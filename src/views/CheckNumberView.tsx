@@ -1,6 +1,7 @@
 import { AlertOctagon, ArrowRight, Info, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useScamStore } from '../context/ScamStoreContext';
+import { validateIdentifier, type ValidationMode } from '../lib/validation';
 import type { ScamReport } from '../types/scam';
 
 interface CheckNumberViewProps {
@@ -10,22 +11,59 @@ interface CheckNumberViewProps {
 
 const QUICK_EXAMPLES = ['+91 90000 11111', 'sbi-kyc-update.in', 'refund-upi@okaxis'];
 
+const MODE_OPTIONS: Array<{ id: ValidationMode; label: string; placeholder: string }> = [
+  { id: 'auto', label: 'All (Auto)', placeholder: 'Enter phone number, UPI ID, or link...' },
+  { id: 'phone', label: 'Phone Number', placeholder: 'Enter 10-digit phone number (e.g. +91 90000 11111)' },
+  { id: 'upi', label: 'UPI ID', placeholder: 'Enter UPI ID (e.g. refund-upi@okaxis)' },
+  { id: 'url', label: 'Website Link', placeholder: 'Enter website link (e.g. sbi-kyc-update.in)' },
+];
+
 export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps) {
   const { findByIdentifier, incrementReport } = useScamStore();
+  const [mode, setMode] = useState<ValidationMode>('auto');
   const [query, setQuery] = useState('');
+  const [validationError, setValidationError] = useState<string | null>(null);
   const [searchedQuery, setSearchedQuery] = useState<string | null>(null);
   const [matchedReport, setMatchedReport] = useState<ScamReport | undefined>(undefined);
 
-  const runSearch = (value: string) => {
+  const activeModeConfig = MODE_OPTIONS.find((m) => m.id === mode) ?? MODE_OPTIONS[0];
+
+  const runSearch = (value: string, activeMode: ValidationMode = mode) => {
+    const check = validateIdentifier(value, activeMode);
+    if (!check.valid) {
+      setValidationError(check.error ?? 'Invalid input.');
+      setSearchedQuery(null);
+      setMatchedReport(undefined);
+      return;
+    }
+
     const trimmed = value.trim();
-    if (!trimmed) return;
+    setValidationError(null);
     setSearchedQuery(trimmed);
     setMatchedReport(findByIdentifier(trimmed));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    runSearch(query);
+    runSearch(query, mode);
+  };
+
+  const handleModeChange = (nextMode: ValidationMode) => {
+    setMode(nextMode);
+    setValidationError(null);
+    setSearchedQuery(null);
+    setMatchedReport(undefined);
+  };
+
+  const handleInputChange = (nextValue: string) => {
+    setQuery(nextValue);
+    if (mode === 'phone' && nextValue.trim() && !/^[+\d\s()-]+$/.test(nextValue.trim())) {
+      setValidationError(
+        'Invalid input: phone number can only contain digits, spaces, dashes, or +91.'
+      );
+    } else if (validationError) {
+      setValidationError(null);
+    }
   };
 
   const handleConfirmMatch = () => {
@@ -51,39 +89,80 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
       </div>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-          <div className="flex-1">
-            <label htmlFor="check-identifier-input" className="sr-only">
-              Phone number, UPI ID, or website link
-            </label>
-            <input
-              id="check-identifier-input"
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter phone number, UPI ID, or link..."
-              className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
-            />
+        {/* Input Type Selector */}
+        <div
+          role="group"
+          aria-label="Choose what you want to check"
+          className="flex flex-wrap gap-2"
+        >
+          {MODE_OPTIONS.map((option) => {
+            const isActive = mode === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => handleModeChange(option.id)}
+                aria-pressed={isActive}
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'bg-blue-700 border-blue-700 text-white font-semibold'
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-2">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex-1">
+              <label htmlFor="check-identifier-input" className="sr-only">
+                {activeModeConfig.label}
+              </label>
+              <input
+                id="check-identifier-input"
+                type={mode === 'phone' ? 'tel' : 'text'}
+                inputMode={mode === 'phone' ? 'tel' : 'text'}
+                value={query}
+                aria-invalid={Boolean(validationError)}
+                aria-describedby={validationError ? 'check-identifier-error' : undefined}
+                onChange={(e) => handleInputChange(e.target.value)}
+                placeholder={activeModeConfig.placeholder}
+                className={`w-full min-h-[48px] px-4 py-3 rounded-xl border bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${
+                  validationError
+                    ? 'border-red-400 focus:ring-red-600'
+                    : 'border-slate-300 focus:ring-blue-700'
+                }`}
+              />
+            </div>
+            <button
+              type="submit"
+              className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span>Check Now</span>
+            </button>
           </div>
-          <button
-            type="submit"
-            disabled={!query.trim()}
-            className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
-          >
-            <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>Check Now</span>
-          </button>
+
+          {validationError && (
+            <p id="check-identifier-error" role="alert" className="text-sm font-medium text-red-700">
+              {validationError}
+            </p>
+          )}
         </form>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-slate-500">Quick examples:</span>
+          <span className="text-xs font-medium text-slate-600">Quick examples:</span>
           {QUICK_EXAMPLES.map((example) => (
             <button
               key={example}
               type="button"
               onClick={() => {
+                setMode('auto');
                 setQuery(example);
-                runSearch(example);
+                runSearch(example, 'auto');
               }}
               className="min-h-[36px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-xs font-mono-data text-slate-700 transition-colors"
             >
@@ -109,7 +188,7 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                <p className="text-xs font-medium text-slate-600 uppercase tracking-wider">
                   Matched Identifier ({matchedReport.identifierType})
                 </p>
                 <p className="text-lg font-bold font-mono-data text-slate-900 break-all">

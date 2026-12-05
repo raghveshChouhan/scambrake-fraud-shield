@@ -137,7 +137,7 @@ describe('ScamBrake App integration', () => {
     expect(screen.getByText(/47 community reports/i)).toBeInTheDocument();
 
     // Unknown identifier
-    fireEvent.change(input, { target: { value: 'unknown-number-99999' } });
+    fireEvent.change(input, { target: { value: '+91 98765 00000' } });
     fireEvent.click(screen.getByRole('button', { name: /Check Now/i }));
 
     expect(
@@ -146,7 +146,7 @@ describe('ScamBrake App integration', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Scan the message with AI/i }));
     expect(screen.getByRole('heading', { name: /AI Scam Detector/i })).toBeInTheDocument();
-    expect(screen.getByDisplayValue('unknown-number-99999')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('+91 98765 00000')).toBeInTheDocument();
   });
 
   it('submits a new scam in Report a Scam and filters it in Community Reports', () => {

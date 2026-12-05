@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { ResultCard } from '../components/ResultCard';
 import { ResultSkeleton } from '../components/ResultSkeleton';
 import { analyzeScamInput, SAMPLE_PRESETS } from '../lib/constants';
+import { validateScanMessage } from '../lib/validation';
 import type { ScamAnalysisResult } from '../types/scam';
 
 interface AiDetectorViewProps {
@@ -59,8 +60,9 @@ export function AiDetectorView({ initialText = '', onNotify }: AiDetectorViewPro
 
   const runAnalysis = async (customText?: string) => {
     const textValue = (customText ?? text).trim();
-    if (!textValue && !imageBase64) {
-      setErrorMsg('Please paste a message or upload a screenshot to scan.');
+    const check = validateScanMessage(textValue, Boolean(imageBase64));
+    if (!check.valid) {
+      setErrorMsg(check.error ?? 'Invalid input.');
       return;
     }
 

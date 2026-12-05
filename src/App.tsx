@@ -7,6 +7,7 @@ import type { NavTab } from './types/scam';
 import { AiDetectorView } from './views/AiDetectorView';
 import { CheckNumberView } from './views/CheckNumberView';
 import { CommunityReportsView } from './views/CommunityReportsView';
+import { FamilyCodeView } from './views/FamilyCodeView';
 import { HomeView } from './views/HomeView';
 import { HowToUseView } from './views/HowToUseView';
 import { ReportScamView } from './views/ReportScamView';
@@ -74,7 +75,12 @@ function ScamBrakeShell() {
           />
         )}
         {activeTab === 'community' && <CommunityReportsView onNavigate={navigateTo} />}
-        {activeTab === 'stay-safe' && <StaySafeView />}
+        {activeTab === 'stay-safe' && (
+          <StaySafeView onOpenFamilyCode={() => navigateTo('family-code')} />
+        )}
+        {activeTab === 'family-code' && (
+          <FamilyCodeView onBack={() => navigateTo('home')} onNotify={notify} />
+        )}
       </main>
 
       <footer className="border-t border-slate-200 bg-white mt-auto">

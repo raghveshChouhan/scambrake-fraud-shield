@@ -4,6 +4,7 @@ import { ResultCard } from '../components/ResultCard';
 import { ResultSkeleton } from '../components/ResultSkeleton';
 import { useScamStore } from '../context/ScamStoreContext';
 import { analyzeScamInput, SAMPLE_PRESETS } from '../lib/constants';
+import { validateScanMessage } from '../lib/validation';
 import type { NavTab, ScamAnalysisResult } from '../types/scam';
 
 interface HomeViewProps {
@@ -21,12 +22,13 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
   const [scanRunId, setScanRunId] = useState(0);
 
   const runScan = async (textToScan: string) => {
-    const cleaned = textToScan.trim();
-    if (!cleaned) {
-      setValidationError('Please paste a message, phone number, UPI ID, or link first.');
+    const check = validateScanMessage(textToScan, false);
+    if (!check.valid) {
+      setValidationError(check.error ?? 'Invalid input.');
       return;
     }
 
+    const cleaned = textToScan.trim();
     setValidationError(null);
     setIsScanning(true);
     setResult(null);
@@ -156,6 +158,30 @@ export function HomeView({ onNavigate, onNotify }: HomeViewProps) {
           className="min-h-[44px] px-4 py-2 rounded-xl bg-white border border-blue-200 text-blue-800 text-sm font-semibold hover:bg-blue-100/60 inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
         >
           <span>Browse Reports</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        </button>
+      </section>
+
+      {/* Family Safe Code Shield Banner */}
+      <section
+        aria-label="Family Safe Code against AI voice scams"
+        className="bg-white border border-slate-200 rounded-2xl px-6 py-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div className="space-y-1">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+            Family Safe Code (Anti-AI Voice Scam)
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600">
+            Create a private family group and get a new secret code every Monday—so AI voice-clone
+            scammers cannot fool your parents.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('family-code')}
+          className="min-h-[48px] px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>Open Family Code</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </button>
       </section>

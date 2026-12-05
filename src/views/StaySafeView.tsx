@@ -61,7 +61,7 @@ const SAFETY_CARDS = [
   },
 ];
 
-export function StaySafeView() {
+export function StaySafeView({ onOpenFamilyCode }: { onOpenFamilyCode?: () => void }) {
   return (
     <div className="space-y-8">
       <div className="max-w-3xl space-y-2">
@@ -102,9 +102,20 @@ export function StaySafeView() {
                 </ul>
               </div>
 
-              <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-800">
-                <span className="font-bold text-blue-800">Remember: </span>
-                <span>{card.remember}</span>
+              <div className="space-y-3">
+                <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-800">
+                  <span className="font-bold text-blue-800">Remember: </span>
+                  <span>{card.remember}</span>
+                </div>
+                {card.title === 'Recognise AI-powered scams' && onOpenFamilyCode && (
+                  <button
+                    type="button"
+                    onClick={onOpenFamilyCode}
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <span>Set Up Weekly Family Safe Code</span>
+                  </button>
+                )}
               </div>
             </article>
           );

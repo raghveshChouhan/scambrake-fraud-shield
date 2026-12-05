@@ -39,4 +39,5 @@ export type NavTab =
   | 'ai-detector'
   | 'report-scam'
   | 'community'
-  | 'stay-safe';
+  | 'stay-safe'
+  | 'family-code';

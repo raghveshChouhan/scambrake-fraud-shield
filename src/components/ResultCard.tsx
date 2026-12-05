@@ -13,6 +13,7 @@ import {
 import { useEffect, useId, useState } from 'react';
 import { useScamStore } from '../context/ScamStoreContext';
 import { inferIdentifierType } from '../lib/scamStore';
+import { validateIdentifier } from '../lib/validation';
 import type { RedFlag, ScamAnalysisResult } from '../types/scam';
 
 interface ResultCardProps {
@@ -26,6 +27,7 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
   const [copied, setCopied] = useState(false);
   const [published, setPublished] = useState(false);
   const [manualIdentifier, setManualIdentifier] = useState('');
+  const [manualError, setManualError] = useState<string | null>(null);
   const [showManualInput, setShowManualInput] = useState(false);
   const [animatedScore, setAnimatedScore] = useState(0);
   const baseId = useId();
@@ -117,11 +119,19 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
   };
 
   const handlePublish = () => {
-    if (!effectiveIdentifier) {
-      setShowManualInput(true);
-      return;
+    if (!result.extractedIdentifier.trim()) {
+      if (!showManualInput) {
+        setShowManualInput(true);
+        return;
+      }
+      const idCheck = validateIdentifier(manualIdentifier, 'auto');
+      if (!idCheck.valid) {
+        setManualError(idCheck.error ?? 'Invalid input.');
+        return;
+      }
     }
 
+    setManualError(null);
     if (existingCommunityMatch) {
       incrementReport(existingCommunityMatch.identifier);
     } else {
@@ -313,7 +323,12 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
                 id={`${baseId}-manual-id`}
                 type="text"
                 value={manualIdentifier}
-                onChange={(e) => setManualIdentifier(e.target.value)}
+                aria-invalid={Boolean(manualError)}
+                aria-describedby={manualError ? `${baseId}-manual-error` : undefined}
+                onChange={(e) => {
+                  setManualIdentifier(e.target.value);
+                  if (manualError) setManualError(null);
+                }}
                 placeholder="e.g. +91 98765 43210, fake@okaxis, or scam-link.in"
                 className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
               />
@@ -326,6 +341,15 @@ export function ResultCard({ result, onNotify }: ResultCardProps) {
                 Save Report
               </button>
             </div>
+            {manualError && (
+              <p
+                id={`${baseId}-manual-error`}
+                role="alert"
+                className="text-sm font-medium text-red-700"
+              >
+                {manualError}
+              </p>
+            )}
           </div>
         )}
 
