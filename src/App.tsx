@@ -3,6 +3,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Toast } from './components/Toast';
 import { TopNav } from './components/TopNav';
 import { ScamStoreProvider } from './context/ScamStoreContext';
+import { ThemeProvider } from './context/ThemeContext';
 import type { NavTab } from './types/scam';
 import { AiDetectorView } from './views/AiDetectorView';
 import { CheckNumberView } from './views/CheckNumberView';
@@ -45,7 +46,7 @@ function ScamBrakeShell() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-700 focus:text-white focus:font-semibold"
@@ -83,13 +84,13 @@ function ScamBrakeShell() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-auto transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           <p>ScamBrake is an AI aid, not a legal verdict. When in doubt, call 1930.</p>
           <div className="flex items-center gap-4">
             <a
               href="tel:1930"
-              className="font-semibold text-blue-700 hover:underline whitespace-nowrap"
+              className="font-semibold text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
             >
               Helpline 1930
             </a>
@@ -97,7 +98,7 @@ function ScamBrakeShell() {
               href="https://cybercrime.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-blue-700 hover:underline whitespace-nowrap"
+              className="font-semibold text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
             >
               cybercrime.gov.in
             </a>
@@ -112,10 +113,12 @@ function ScamBrakeShell() {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <ScamStoreProvider>
-        <ScamBrakeShell />
-      </ScamStoreProvider>
-    </ErrorBoundary>
+    <ThemeProvider>
+      <ErrorBoundary>
+        <ScamStoreProvider>
+          <ScamBrakeShell />
+        </ScamStoreProvider>
+      </ErrorBoundary>
+    </ThemeProvider>
   );
 }

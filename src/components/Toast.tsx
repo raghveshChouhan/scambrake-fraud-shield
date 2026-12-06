@@ -12,7 +12,7 @@ export function Toast({ message, onDismiss }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 bg-slate-900 text-white px-4 py-3.5 rounded-xl shadow-lg flex items-center justify-between gap-3"
+      className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 bg-slate-900 dark:bg-slate-800 border border-transparent dark:border-slate-700 text-white px-4 py-3.5 rounded-xl shadow-lg flex items-center justify-between gap-3"
     >
       <div className="flex items-center gap-2.5 text-sm font-medium">
         <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0" aria-hidden="true" />

@@ -46,15 +46,16 @@ describe('ScamBrake User Acceptance Tests (UAT)', () => {
       'AI Scam Detector',
       'Report a Scam',
       'Community Reports',
+      'Family Group',
       'Stay Safe',
     ]);
     expect(buttons[0]).toHaveAttribute('aria-current', 'page');
 
-    // Mobile hamburger drawer navigation
+    // Mobile hamburger drawer navigation (Stay Safe is last)
     fireEvent.click(screen.getByRole('button', { name: /Open navigation menu/i }));
     const mobileNav = screen.getByRole('navigation', { name: /Mobile navigation/i });
     expect(mobileNav).toBeInTheDocument();
-    fireEvent.click(mobileNav.querySelector('button:nth-child(7)') as HTMLButtonElement);
+    fireEvent.click(mobileNav.querySelector('button:nth-child(8)') as HTMLButtonElement);
     expect(
       screen.getByRole('heading', { name: /Stay Safe: Simple Rules for Everyday Protection/i })
     ).toBeInTheDocument();
@@ -224,7 +225,7 @@ describe('ScamBrake User Acceptance Tests (UAT)', () => {
   it('UAT-08: Stay Safe displays 5 safety cards with Remember lines, 1930 helpline, and 3 emergency steps', () => {
     render(<App />);
     const nav = screen.getByRole('navigation', { name: /Primary navigation/i });
-    fireEvent.click(nav.querySelector('button:nth-child(7)') as HTMLButtonElement);
+    fireEvent.click(nav.querySelector('button:nth-child(8)') as HTMLButtonElement);
 
     const cardTitles = [
       'Recognise phishing',

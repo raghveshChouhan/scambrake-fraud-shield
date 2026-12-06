@@ -6,6 +6,7 @@ import { analyzeWithFallback } from '../lib/fallbackAnalyzer';
 describe('ScamBrake App integration', () => {
   beforeEach(() => {
     localStorage.clear();
+    document.documentElement.classList.remove('dark');
     vi.restoreAllMocks();
   });
 
@@ -28,11 +29,17 @@ describe('ScamBrake App integration', () => {
       'AI Scam Detector',
       'Report a Scam',
       'Community Reports',
+      'Family Group',
       'Stay Safe',
     ];
     for (const label of tabLabels) {
       expect(nav).toHaveTextContent(label);
     }
+
+    fireEvent.click(nav.querySelector('button:nth-child(7)') as HTMLButtonElement);
+    expect(
+      screen.getByRole('heading', { name: /Family Safe Code \(Anti-AI Voice Scam\)/i })
+    ).toBeInTheDocument();
 
     expect(
       screen.getByText(/ScamBrake is an AI aid, not a legal verdict\. When in doubt, call 1930\./i)
@@ -188,8 +195,8 @@ describe('ScamBrake App integration', () => {
     expect(screen.getByText('Understand the results')).toBeInTheDocument();
     expect(screen.getByText('Report suspicious numbers')).toBeInTheDocument();
 
-    // Stay Safe
-    fireEvent.click(nav.querySelector('button:nth-child(7)') as HTMLButtonElement);
+    // Stay Safe (last tab)
+    fireEvent.click(nav.querySelector('button:nth-child(8)') as HTMLButtonElement);
     expect(screen.getByText('Recognise phishing')).toBeInTheDocument();
     expect(screen.getByText('Avoid impersonation scams')).toBeInTheDocument();
     expect(screen.getByText('Protect personal information')).toBeInTheDocument();
@@ -197,4 +204,26 @@ describe('ScamBrake App integration', () => {
     expect(screen.getByText("What to do if you're targeted")).toBeInTheDocument();
     expect(screen.getByText(/First 3 steps if you've been scammed/i)).toBeInTheDocument();
   });
+
+  it('toggles between light and dark mode and saves preference in localStorage', () => {
+    const { unmount } = render(<App />);
+
+    const toDarkBtn = screen.getByRole('button', { name: /Switch to dark mode/i });
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+
+    fireEvent.click(toDarkBtn);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('scambrake_theme')).toBe('dark');
+
+    // Remount remembers dark mode and lets user switch back to light mode
+    unmount();
+    render(<App />);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+
+    const toLightBtn = screen.getByRole('button', { name: /Switch to light mode/i });
+    fireEvent.click(toLightBtn);
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(localStorage.getItem('scambrake_theme')).toBe('light');
+  });
 });
+

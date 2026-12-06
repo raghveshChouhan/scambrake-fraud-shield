@@ -78,17 +78,18 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
           Check a Number, UPI ID, or Link
         </h1>
-        <p className="text-base text-slate-600">
+        <p className="text-base text-slate-600 dark:text-slate-300">
           Search our community database before you answer, pay, or click. Formats like{' '}
-          <span className="font-mono-data text-slate-800">+91 90000 11111</span> or{' '}
-          <span className="font-mono-data text-slate-800">9000011111</span> both match.
+          <span className="font-mono-data text-slate-800 dark:text-slate-200">+91 90000 11111</span>{' '}
+          or <span className="font-mono-data text-slate-800 dark:text-slate-200">9000011111</span>{' '}
+          both match.
         </p>
       </div>
 
-      <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         {/* Input Type Selector */}
         <div
           role="group"
@@ -105,8 +106,8 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
                 aria-pressed={isActive}
                 className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-blue-700 border-blue-700 text-white font-semibold'
-                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                    ? 'bg-blue-700 dark:bg-blue-600 border-blue-700 dark:border-blue-600 text-white font-semibold'
+                    : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 {option.label}
@@ -130,16 +131,16 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
                 aria-describedby={validationError ? 'check-identifier-error' : undefined}
                 onChange={(e) => handleInputChange(e.target.value)}
                 placeholder={activeModeConfig.placeholder}
-                className={`w-full min-h-[48px] px-4 py-3 rounded-xl border bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${
+                className={`w-full min-h-[48px] px-4 py-3 rounded-xl border bg-slate-50/70 dark:bg-slate-800/70 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 ${
                   validationError
-                    ? 'border-red-400 focus:ring-red-600'
-                    : 'border-slate-300 focus:ring-blue-700'
+                    ? 'border-red-400 dark:border-red-500 focus:ring-red-600'
+                    : 'border-slate-300 dark:border-slate-700 focus:ring-blue-700 dark:focus:ring-blue-500'
                 }`}
               />
             </div>
             <button
               type="submit"
-              className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
             >
               <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
               <span>Check Now</span>
@@ -147,14 +148,20 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
           </div>
 
           {validationError && (
-            <p id="check-identifier-error" role="alert" className="text-sm font-medium text-red-700">
+            <p
+              id="check-identifier-error"
+              role="alert"
+              className="text-sm font-medium text-red-700 dark:text-red-400"
+            >
               {validationError}
             </p>
           )}
         </form>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-slate-600">Quick examples:</span>
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            Quick examples:
+          </span>
           {QUICK_EXAMPLES.map((example) => (
             <button
               key={example}
@@ -164,7 +171,7 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
                 setQuery(example);
                 runSearch(example, 'auto');
               }}
-              className="min-h-[36px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-xs font-mono-data text-slate-700 transition-colors"
+              className="min-h-[36px] px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:border-blue-200 dark:hover:border-blue-700 text-xs font-mono-data text-slate-700 dark:text-slate-200 transition-colors"
             >
               {example}
             </button>
@@ -176,31 +183,31 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
       {searchedQuery !== null && (
         <section aria-live="polite">
           {matchedReport ? (
-            <div className="bg-white border border-red-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 border border-red-200 dark:border-red-800/80 rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-800 text-sm font-bold">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 text-sm font-bold">
                   <AlertOctagon className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Reported Scam Warning</span>
                 </span>
-                <span className="text-sm font-bold text-red-700 tabular-nums">
+                <span className="text-sm font-bold text-red-700 dark:text-red-400 tabular-nums">
                   {matchedReport.reportCount} community reports
                 </span>
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-medium text-slate-600 uppercase tracking-wider">
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                   Matched Identifier ({matchedReport.identifierType})
                 </p>
-                <p className="text-lg font-bold font-mono-data text-slate-900 break-all">
+                <p className="text-lg font-bold font-mono-data text-slate-900 dark:text-slate-50 break-all">
                   {matchedReport.identifier}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-red-50/50 border border-red-100 space-y-1.5">
-                <p className="text-sm font-semibold text-slate-900">
+              <div className="p-4 rounded-xl bg-red-50/50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/70 space-y-1.5">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   Category: {matchedReport.category}
                 </p>
-                <p className="text-base text-slate-700 leading-relaxed">
+                <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   {matchedReport.description}
                 </p>
               </div>
@@ -209,14 +216,14 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
                 <button
                   type="button"
                   onClick={handleConfirmMatch}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 text-sm font-semibold transition-colors"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm font-semibold transition-colors"
                 >
                   I also got this (+1 report)
                 </button>
                 <button
                   type="button"
                   onClick={() => onScanWithAi(searchedQuery)}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>Analyse full message with AI</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -224,18 +231,18 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
               </div>
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
                   <Info className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1">
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-slate-50">
                     No reports yet. That doesn&apos;t mean it&apos;s safe
                   </h2>
-                  <p className="text-base text-slate-600 leading-relaxed">
+                  <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     We found no matching community reports for{' '}
-                    <span className="font-mono-data font-medium text-slate-900">
+                    <span className="font-mono-data font-medium text-slate-900 dark:text-slate-100">
                       {searchedQuery}
                     </span>
                     . Scammers create new phone numbers and links every day.
@@ -246,7 +253,7 @@ export function CheckNumberView({ onScanWithAi, onNotify }: CheckNumberViewProps
               <button
                 type="button"
                 onClick={() => onScanWithAi(searchedQuery)}
-                className="min-h-[48px] px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                className="min-h-[48px] px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Scan the message with AI</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

@@ -102,7 +102,7 @@ describe('Family Safe Code (Anti-AI Voice Scam)', () => {
 
     render(<App />);
     const nav = screen.getByRole('navigation', { name: /Primary navigation/i });
-    fireEvent.click(nav.querySelector('button:nth-child(7)') as HTMLButtonElement);
+    fireEvent.click(nav.querySelector('button:nth-child(8)') as HTMLButtonElement);
     fireEvent.click(screen.getByRole('button', { name: /Set Up Weekly Family Safe Code/i }));
 
     fireEvent.click(screen.getByRole('button', { name: /Join with Invite Key/i }));

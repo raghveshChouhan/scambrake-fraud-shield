@@ -128,10 +128,10 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
           Report a Scam
         </h1>
-        <p className="text-base text-slate-600">
+        <p className="text-base text-slate-600 dark:text-slate-300">
           Help warn others before they pay or share an OTP. Your report appears right away in Check
           a Number and Community Reports.
         </p>
@@ -140,16 +140,19 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
       {submittedNotice && (
         <div
           role="status"
-          className="bg-green-50 border border-green-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
-          <div className="flex items-center gap-2.5 text-green-900 text-sm font-semibold">
-            <CheckCircle2 className="w-5 h-5 text-green-700 shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 text-green-900 dark:text-green-200 text-sm font-semibold">
+            <CheckCircle2
+              className="w-5 h-5 text-green-700 dark:text-green-400 shrink-0"
+              aria-hidden="true"
+            />
             <span>Your report is live in the community store.</span>
           </div>
           <button
             type="button"
             onClick={onViewCommunity}
-            className="min-h-[40px] px-4 py-1.5 rounded-xl bg-white border border-green-300 text-green-800 text-sm font-semibold hover:bg-green-100/50 transition-colors whitespace-nowrap"
+            className="min-h-[40px] px-4 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-green-300 dark:border-green-700 text-green-800 dark:text-green-300 text-sm font-semibold hover:bg-green-100/50 dark:hover:bg-green-950 transition-colors whitespace-nowrap"
           >
             View Community Reports
           </button>
@@ -158,11 +161,11 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"
+        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"
       >
         {/* Identifier Type Selector */}
         <div className="space-y-2">
-          <span className="block text-sm font-semibold text-slate-800">
+          <span className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
             What type of scam detail are you reporting?
           </span>
           <div role="group" aria-label="Identifier type" className="flex flex-wrap gap-2">
@@ -180,8 +183,8 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
                   aria-pressed={isActive}
                   className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'bg-blue-700 border-blue-700 text-white font-semibold'
-                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-blue-700 dark:bg-blue-600 border-blue-700 dark:border-blue-600 text-white font-semibold'
+                      : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
                   }`}
                 >
                   {typeOption.label}
@@ -194,7 +197,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
         <div>
           <label
             htmlFor="report-identifier"
-            className="block text-sm font-semibold text-slate-800 mb-1.5"
+            className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
           >
             {identifierMode === 'auto'
               ? 'Phone number, UPI ID, or website link'
@@ -209,17 +212,17 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
             aria-describedby={identifierError ? 'report-identifier-error' : undefined}
             onChange={(e) => handleIdentifierChange(e.target.value)}
             placeholder={activeConfig.placeholder}
-            className={`w-full min-h-[48px] px-4 py-3 rounded-xl border bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`w-full min-h-[48px] px-4 py-3 rounded-xl border bg-slate-50/70 dark:bg-slate-800/70 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 ${
               identifierError
-                ? 'border-red-400 focus:ring-red-600'
-                : 'border-slate-300 focus:ring-blue-700'
+                ? 'border-red-400 dark:border-red-500 focus:ring-red-600'
+                : 'border-slate-300 dark:border-slate-700 focus:ring-blue-700 dark:focus:ring-blue-500'
             }`}
           />
           {identifierError && (
             <p
               id="report-identifier-error"
               role="alert"
-              className="mt-1.5 text-sm font-medium text-red-700"
+              className="mt-1.5 text-sm font-medium text-red-700 dark:text-red-400"
             >
               {identifierError}
             </p>
@@ -229,7 +232,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
         <div>
           <label
             htmlFor="report-category"
-            className="block text-sm font-semibold text-slate-800 mb-1.5"
+            className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
           >
             Scam category
           </label>
@@ -237,7 +240,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
             id="report-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-base text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+            className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-base text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
           >
             {SCAM_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -250,7 +253,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
         <div>
           <label
             htmlFor="report-description"
-            className="block text-sm font-semibold text-slate-800 mb-1.5"
+            className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
           >
             What happened? (in simple words)
           </label>
@@ -265,7 +268,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
               if (errorMsg) setErrorMsg(null);
             }}
             placeholder="Example: Caller claimed to be from courier customs and asked for Rs 500 via UPI link."
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+            className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
           />
         </div>
 
@@ -273,17 +276,20 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
         <div className="space-y-2">
           <label
             htmlFor="report-screenshot-input"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
           >
             Optional screenshot (preview only, not stored)
           </label>
           {!screenshotPreview ? (
             <label
               htmlFor="report-screenshot-input"
-              className="flex items-center justify-center gap-2.5 min-h-[72px] px-4 py-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/60 hover:bg-blue-50/40 hover:border-blue-300 cursor-pointer transition-colors"
+              className="flex items-center justify-center gap-2.5 min-h-[72px] px-4 py-3 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 hover:bg-blue-50/40 dark:hover:bg-blue-950/40 hover:border-blue-300 dark:hover:border-blue-700 cursor-pointer transition-colors"
             >
-              <ImagePlus className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
-              <span className="text-sm font-medium text-slate-700">
+              <ImagePlus
+                className="w-5 h-5 text-blue-700 dark:text-blue-400 shrink-0"
+                aria-hidden="true"
+              />
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Attach a screenshot to double-check details
               </span>
               <input
@@ -296,15 +302,17 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
               />
             </label>
           ) : (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-3 flex items-center gap-4">
               <img
                 src={screenshotPreview}
                 alt="Report screenshot preview"
-                className="w-20 h-20 object-contain rounded-lg bg-white border border-slate-200 shrink-0"
+                className="w-20 h-20 object-contain rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0"
               />
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-slate-900">Preview attached</p>
-                <p className="text-xs text-slate-600">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Preview attached
+                </p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   Only your text report is saved; this image stays in your browser memory only.
                 </p>
               </div>
@@ -312,7 +320,7 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
                 type="button"
                 onClick={clearPreview}
                 aria-label="Remove screenshot preview"
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:text-red-700 hover:border-red-200 transition-colors"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-red-700 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-800 transition-colors"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -321,14 +329,18 @@ export function ReportScamView({ onNotify, onViewCommunity }: ReportScamViewProp
         </div>
 
         {errorMsg && errorMsg !== identifierError && (
-          <p id="report-form-error" role="alert" className="text-sm font-medium text-red-700">
+          <p
+            id="report-form-error"
+            role="alert"
+            className="text-sm font-medium text-red-700 dark:text-red-400"
+          >
             {errorMsg}
           </p>
         )}
 
         <button
           type="submit"
-          className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+          className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
         >
           <Send className="w-5 h-5 shrink-0" aria-hidden="true" />
           <span>Submit Scam Report</span>

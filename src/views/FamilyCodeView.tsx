@@ -265,7 +265,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
         <button
           type="button"
           onClick={onBack}
-          className="self-start min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+          className="self-start min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-2 transition-colors"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Back to Home</span>
@@ -275,7 +275,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
           <button
             type="button"
             onClick={() => setShowSetupForm((prev) => !prev)}
-            className="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+            className="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{showSetupForm ? 'Close Setup' : 'Create or Join Group'}</span>
@@ -284,10 +284,10 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
       </div>
 
       <div className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
           Family Safe Code (Anti-AI Voice Scam)
         </h1>
-        <p className="text-base text-slate-600 leading-relaxed">
+        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           Create a private family group to get a brand-new secret word every Monday. Even if a
           scammer clones a loved one&apos;s voice with AI, they will not know this week&apos;s code.
         </p>
@@ -297,7 +297,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
       {(showSetupForm || !activeGroup) && (
         <section
           aria-label="Family group setup"
-          className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"
         >
           <div role="group" aria-label="Setup mode" className="flex gap-2">
             <button
@@ -309,8 +309,8 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
               aria-pressed={setupTab === 'create'}
               className={`min-h-[42px] px-4 py-2 rounded-xl text-sm font-semibold border transition-colors ${
                 setupTab === 'create'
-                  ? 'bg-blue-700 border-blue-700 text-white'
-                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                  ? 'bg-blue-700 dark:bg-blue-600 border-blue-700 dark:border-blue-600 text-white'
+                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
               }`}
             >
               Create New Family Group
@@ -324,8 +324,8 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
               aria-pressed={setupTab === 'join'}
               className={`min-h-[42px] px-4 py-2 rounded-xl text-sm font-semibold border transition-colors ${
                 setupTab === 'join'
-                  ? 'bg-blue-700 border-blue-700 text-white'
-                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                  ? 'bg-blue-700 dark:bg-blue-600 border-blue-700 dark:border-blue-600 text-white'
+                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
               }`}
             >
               Join with Invite Key
@@ -337,7 +337,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
               <div>
                 <label
                   htmlFor="family-group-name"
-                  className="block text-sm font-semibold text-slate-800 mb-1.5"
+                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
                 >
                   Family Group Name
                 </label>
@@ -352,14 +352,14 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                     if (createError) setCreateError(null);
                   }}
                   placeholder="e.g. Sharma Family or Parents Circle"
-                  className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
                 />
               </div>
 
               <div className="space-y-2">
                 <label
                   htmlFor="family-draft-member"
-                  className="block text-sm font-semibold text-slate-800"
+                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
                 >
                   Add family members (optional)
                 </label>
@@ -373,12 +373,12 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                       if (createError) setCreateError(null);
                     }}
                     placeholder="e.g. Maa, Papa, Riya"
-                    className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                    className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
                   />
                   <button
                     type="button"
                     onClick={handleAddDraftMember}
-                    className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <UserPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Add Member</span>
@@ -390,7 +390,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                     {draftMembers.map((member) => (
                       <span
                         key={member}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-sm font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 text-sm font-medium"
                       >
                         <span>{member}</span>
                         <button
@@ -399,7 +399,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                             setDraftMembers((prev) => prev.filter((item) => item !== member))
                           }
                           aria-label={`Remove ${member}`}
-                          className="text-blue-700 hover:text-blue-950"
+                          className="text-blue-700 dark:text-blue-300 hover:text-blue-950 dark:hover:text-white"
                         >
                           <X className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -410,14 +410,18 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
               </div>
 
               {createError && (
-                <p id="create-group-error" role="alert" className="text-sm font-medium text-red-700">
+                <p
+                  id="create-group-error"
+                  role="alert"
+                  className="text-sm font-medium text-red-700 dark:text-red-400"
+                >
                   {createError}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <Users className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Create Family Group</span>
@@ -428,7 +432,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
               <div>
                 <label
                   htmlFor="join-invite-key"
-                  className="block text-sm font-semibold text-slate-800 mb-1.5"
+                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
                 >
                   Family Invite Key
                 </label>
@@ -443,14 +447,14 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                     if (joinError) setJoinError(null);
                   }}
                   placeholder="e.g. SB-4K8M-9P2X"
-                  className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 font-mono-data uppercase text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 font-mono-data uppercase text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="join-group-nickname"
-                  className="block text-sm font-semibold text-slate-800 mb-1.5"
+                  className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
                 >
                   Group Name (optional)
                 </label>
@@ -463,19 +467,23 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                     if (joinError) setJoinError(null);
                   }}
                   placeholder="e.g. Sharma Family"
-                  className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
                 />
               </div>
 
               {joinError && (
-                <p id="join-group-error" role="alert" className="text-sm font-medium text-red-700">
+                <p
+                  id="join-group-error"
+                  role="alert"
+                  className="text-sm font-medium text-red-700 dark:text-red-400"
+                >
                   {joinError}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <KeyRound className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Join Family Group</span>
@@ -491,7 +499,9 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
           {/* Switch between multiple groups if user has >1 */}
           {groups.length > 1 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-slate-600">Your Groups:</span>
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                Your Groups:
+              </span>
               {groups.map((grp) => {
                 const isSelected = grp.id === activeGroup.id;
                 return (
@@ -506,8 +516,8 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                     }}
                     className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold border transition-colors ${
                       isSelected
-                        ? 'bg-blue-700 border-blue-700 text-white'
-                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                        ? 'bg-blue-700 dark:bg-blue-600 border-blue-700 dark:border-blue-600 text-white'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     {grp.name}
@@ -520,15 +530,17 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
           {/* This Week's Secret Code Card */}
           <section
             aria-label="Weekly Family Safe Code"
-            className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6"
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-blue-700">{activeGroup.name}</p>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                <p className="text-sm font-semibold text-blue-700 dark:text-blue-400">
+                  {activeGroup.name}
+                </p>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 mt-0.5">
                   This Week&apos;s Family Safe Code
                 </h2>
-                <p className="text-sm text-slate-600 mt-1 tabular-nums">
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 tabular-nums">
                   Changes automatically every Monday ({weekWindow.daysLeft}d {weekWindow.hoursLeft}h
                   left)
                 </p>
@@ -539,7 +551,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                   type="button"
                   onClick={() => setCodeVisible((prev) => !prev)}
                   aria-label={codeVisible ? 'Hide weekly family code' : 'Show weekly family code'}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   {codeVisible ? (
                     <>
@@ -557,7 +569,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                 <button
                   type="button"
                   onClick={handleRotateNow}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <RefreshCw className="w-4 h-4" aria-hidden="true" />
                   <span>New Code</span>
@@ -565,45 +577,51 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
               </div>
             </div>
 
-            <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-6 text-center space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-blue-800">
+            <div className="bg-blue-50/80 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/80 rounded-2xl p-6 text-center space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-800 dark:text-blue-300">
                 Ask callers to say this code aloud
               </p>
               <p
                 data-testid="weekly-family-code"
-                className="text-3xl sm:text-4xl font-bold font-mono-data tracking-wider text-blue-950 select-all"
+                className="text-3xl sm:text-4xl font-bold font-mono-data tracking-wider text-blue-950 dark:text-blue-100 select-all"
               >
                 {codeVisible ? weeklyCode : '••••••-•••'}
               </p>
-              <p className="text-xs sm:text-sm text-slate-600">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 Never repeat last week&apos;s code. Only share this code verbally with trusted
                 family members.
               </p>
             </div>
 
             {/* Invite Key Sync Strip */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
               <div className="space-y-0.5">
-                <p className="text-xs font-semibold text-slate-600">
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   Family Invite Key (for other family members&apos; phones)
                 </p>
-                <p className="text-base font-bold font-mono-data text-slate-900">
+                <p className="text-base font-bold font-mono-data text-slate-900 dark:text-slate-50">
                   {activeGroup.inviteKey}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleCopyInvite}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-900 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
               >
                 {copiedInvite ? (
                   <>
-                    <Check className="w-4 h-4 text-green-700" aria-hidden="true" />
-                    <span className="text-green-800">Invite Copied!</span>
+                    <Check
+                      className="w-4 h-4 text-green-700 dark:text-green-400"
+                      aria-hidden="true"
+                    />
+                    <span className="text-green-800 dark:text-green-300">Invite Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 text-slate-600" aria-hidden="true" />
+                    <Copy
+                      className="w-4 h-4 text-slate-600 dark:text-slate-300"
+                      aria-hidden="true"
+                    />
                     <span>Copy Family Invite</span>
                   </>
                 )}
@@ -611,8 +629,8 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
             </div>
 
             {/* Family Members List */}
-            <div className="space-y-3 pt-2 border-t border-slate-100">
-              <h3 className="text-sm font-semibold text-slate-900">
+            <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Family Members in This Group
               </h3>
 
@@ -621,14 +639,14 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                   {activeGroup.members.map((member) => (
                     <span
                       key={member}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-sm font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium"
                     >
                       <span>{member}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveMember(member)}
                         aria-label={`Remove member ${member}`}
-                        className="text-slate-500 hover:text-red-700"
+                        className="text-slate-500 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-400"
                       >
                         <X className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -636,7 +654,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   No members listed yet. Add names like Maa, Papa, or siblings to keep track.
                 </p>
               )}
@@ -656,34 +674,38 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                     if (memberError) setMemberError(null);
                   }}
                   placeholder="Add member name (e.g. Papa)"
-                  className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm sm:text-base text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   <UserPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Add Member</span>
                 </button>
               </form>
               {memberError && (
-                <p id="add-member-error" role="alert" className="text-sm font-medium text-red-700">
+                <p
+                  id="add-member-error"
+                  role="alert"
+                  className="text-sm font-medium text-red-700 dark:text-red-400"
+                >
                   {memberError}
                 </p>
               )}
             </div>
 
             {/* Leave Group Footer inside active group card */}
-            <div className="pt-4 border-t border-slate-100">
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
               {!confirmLeave ? (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-xs sm:text-sm text-slate-600">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                     No longer want this group on your phone? You can leave anytime.
                   </p>
                   <button
                     type="button"
                     onClick={() => setConfirmLeave(true)}
-                    className="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl border border-red-200 bg-red-50/50 hover:bg-red-100/70 text-red-700 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                    className="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl border border-red-200 dark:border-red-800/80 bg-red-50/50 dark:bg-red-950/40 hover:bg-red-100/70 dark:hover:bg-red-950/70 text-red-700 dark:text-red-300 text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                   >
                     <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Leave Family Group</span>
@@ -693,13 +715,13 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                 <div
                   role="alertdialog"
                   aria-label={`Confirm leaving ${activeGroup.name}`}
-                  className="p-4 rounded-2xl bg-red-50 border border-red-200 space-y-3"
+                  className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 space-y-3"
                 >
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-red-900">
+                    <p className="text-sm font-bold text-red-900 dark:text-red-200">
                       Leave &ldquo;{activeGroup.name}&rdquo;?
                     </p>
-                    <p className="text-xs sm:text-sm text-red-800">
+                    <p className="text-xs sm:text-sm text-red-800 dark:text-red-300">
                       This removes the group from your device and stops showing its weekly code. You
                       can always rejoin later with Invite Key{' '}
                       <span className="font-mono-data font-semibold">{activeGroup.inviteKey}</span>.
@@ -717,7 +739,7 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                     <button
                       type="button"
                       onClick={() => setConfirmLeave(false)}
-                      className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold transition-colors"
+                      className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-colors"
                     >
                       Cancel
                     </button>
@@ -730,13 +752,13 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
           {/* Verify Caller's Code Tool */}
           <section
             aria-label="Verify caller family code"
-            className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4"
           >
             <div className="space-y-1">
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-50">
                 Verify Someone Calling You Right Now
               </h2>
-              <p className="text-sm sm:text-base text-slate-600">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
                 If a caller sounds like a relative asking for urgent money, ask them for this
                 week&apos;s Family Code and type what they say below.
               </p>
@@ -758,18 +780,22 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
                   if (verifyStatus !== 'idle') setVerifyStatus('idle');
                 }}
                 placeholder="Type what the caller said (e.g. MANGO-482)"
-                className="flex-1 min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 font-mono-data uppercase text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                className="flex-1 min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 font-mono-data uppercase text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-700 dark:focus:ring-blue-500"
               />
               <button
                 type="submit"
-                className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-semibold whitespace-nowrap shrink-0 transition-colors"
+                className="min-h-[48px] px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-base font-semibold whitespace-nowrap shrink-0 transition-colors"
               >
                 Verify Code
               </button>
             </form>
 
             {verifyInputError && (
-              <p id="verify-caller-error" role="alert" className="text-sm font-medium text-red-700">
+              <p
+                id="verify-caller-error"
+                role="alert"
+                className="text-sm font-medium text-red-700 dark:text-red-400"
+              >
                 {verifyInputError}
               </p>
             )}
@@ -777,14 +803,17 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
             {verifyStatus === 'match' && (
               <div
                 role="status"
-                className="p-4 rounded-xl bg-green-50 border border-green-200 text-green-900 flex items-start gap-3"
+                className="p-4 rounded-xl bg-green-50 dark:bg-green-950/50 border border-green-200 dark:border-green-800 text-green-900 dark:text-green-200 flex items-start gap-3"
               >
-                <ShieldCheck className="w-5 h-5 text-green-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <ShieldCheck
+                  className="w-5 h-5 text-green-700 dark:text-green-400 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <div className="space-y-1">
                   <p className="font-bold text-sm sm:text-base">
                     Code matches this week&apos;s Family Safe Code
                   </p>
-                  <p className="text-sm text-green-800">
+                  <p className="text-sm text-green-800 dark:text-green-300">
                     The caller knows this week&apos;s secret code. For large money transfers, still
                     take a calm pause and confirm on your saved contact number.
                   </p>
@@ -795,18 +824,18 @@ export function FamilyCodeView({ onBack, onNotify }: FamilyCodeViewProps) {
             {verifyStatus === 'mismatch' && (
               <div
                 role="alert"
-                className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 space-y-3"
+                className="p-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-900 dark:text-red-200 space-y-3"
               >
                 <div className="flex items-start gap-3">
                   <ShieldAlert
-                    className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
+                    className="w-5 h-5 text-red-700 dark:text-red-400 shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div className="space-y-1">
                     <p className="font-bold text-sm sm:text-base">
                       Wrong code! Hang up immediately — possible AI voice-clone scam
                     </p>
-                    <p className="text-sm text-red-800">
+                    <p className="text-sm text-red-800 dark:text-red-300">
                       Do not send money or share any OTP. Call your family member back directly on
                       their saved phone number.
                     </p>

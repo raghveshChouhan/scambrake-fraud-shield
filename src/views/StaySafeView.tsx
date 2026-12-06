@@ -65,10 +65,10 @@ export function StaySafeView({ onOpenFamilyCode }: { onOpenFamilyCode?: () => vo
   return (
     <div className="space-y-8">
       <div className="max-w-3xl space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
           Stay Safe: Simple Rules for Everyday Protection
         </h1>
-        <p className="text-base text-slate-600">
+        <p className="text-base text-slate-600 dark:text-slate-300">
           No account or login needed. Keep these five plain-language rules handy and share them with
           your parents and family.
         </p>
@@ -81,19 +81,21 @@ export function StaySafeView({ onOpenFamilyCode }: { onOpenFamilyCode?: () => vo
           return (
             <article
               key={card.title}
-              className={`bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-5 ${
+              className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-5 ${
                 idx === 4 ? 'md:col-span-2' : ''
               }`}
             >
               <div className="space-y-3.5">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h2 className="text-xl font-bold text-slate-900">{card.title}</h2>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-slate-50">
+                    {card.title}
+                  </h2>
                 </div>
 
-                <ul className="space-y-2 text-base text-slate-700 list-disc pl-5">
+                <ul className="space-y-2 text-base text-slate-700 dark:text-slate-300 list-disc pl-5">
                   {card.bullets.map((bullet) => (
                     <li key={bullet} className="leading-relaxed">
                       {bullet}
@@ -103,15 +105,15 @@ export function StaySafeView({ onOpenFamilyCode }: { onOpenFamilyCode?: () => vo
               </div>
 
               <div className="space-y-3">
-                <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-800">
-                  <span className="font-bold text-blue-800">Remember: </span>
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm text-slate-800 dark:text-slate-200">
+                  <span className="font-bold text-blue-800 dark:text-blue-300">Remember: </span>
                   <span>{card.remember}</span>
                 </div>
                 {card.title === 'Recognise AI-powered scams' && onOpenFamilyCode && (
                   <button
                     type="button"
                     onClick={onOpenFamilyCode}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <span>Set Up Weekly Family Safe Code</span>
                   </button>
@@ -125,17 +127,17 @@ export function StaySafeView({ onOpenFamilyCode }: { onOpenFamilyCode?: () => vo
       {/* Prominent Emergency Block */}
       <section
         aria-label="Emergency cyber crime help"
-        className="bg-red-50 border border-red-200 rounded-3xl p-6 sm:p-8 space-y-6"
+        className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/80 rounded-3xl p-6 sm:p-8 space-y-6"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-red-700">
+            <p className="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-400">
               Official Government of India Emergency Help
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-50">
               National Cyber Crime Helpline: 1930
             </h2>
-            <p className="text-base text-slate-700 leading-relaxed">
+            <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               If money has been debited or you shared your OTP/PIN, call 1930 immediately or file a
               complaint at the National Cyber Crime Reporting Portal.
             </p>
@@ -153,7 +155,7 @@ export function StaySafeView({ onOpenFamilyCode }: { onOpenFamilyCode?: () => vo
               href="https://cybercrime.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[48px] px-6 py-3 rounded-xl bg-white border border-red-300 hover:bg-red-100/50 text-red-800 text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+              className="min-h-[48px] px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-red-300 dark:border-red-700 hover:bg-red-100/50 dark:hover:bg-red-950 text-red-800 dark:text-red-200 text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
             >
               <span>cybercrime.gov.in</span>
               <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -162,25 +164,29 @@ export function StaySafeView({ onOpenFamilyCode }: { onOpenFamilyCode?: () => vo
         </div>
 
         {/* First 3 steps if you've been scammed */}
-        <div className="bg-white border border-red-200/80 rounded-2xl p-5 sm:p-6">
-          <h3 className="text-base font-bold text-slate-900 mb-3">
+        <div className="bg-white dark:bg-slate-900 border border-red-200/80 dark:border-red-900/70 rounded-2xl p-5 sm:p-6">
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-50 mb-3">
             First 3 steps if you&apos;ve been scammed
           </h3>
-          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm sm:text-base text-slate-800">
-            <li className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="font-bold text-red-700 block mb-1">1. Stop all payments</span>
+          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm sm:text-base text-slate-800 dark:text-slate-200">
+            <li className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <span className="font-bold text-red-700 dark:text-red-400 block mb-1">
+                1. Stop all payments
+              </span>
               <span>
                 End the call, close any screen-sharing app, and freeze your bank card or UPI ID.
               </span>
             </li>
-            <li className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="font-bold text-red-700 block mb-1">2. Call 1930 immediately</span>
+            <li className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <span className="font-bold text-red-700 dark:text-red-400 block mb-1">
+                2. Call 1930 immediately
+              </span>
               <span>
                 Reporting fast helps authorities put a hold on the scammer&apos;s bank account.
               </span>
             </li>
-            <li className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="font-bold text-red-700 block mb-1">
+            <li className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <span className="font-bold text-red-700 dark:text-red-400 block mb-1">
                 3. File a report with screenshots
               </span>
               <span>
