@@ -225,5 +225,46 @@ describe('ScamBrake App integration', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(false);
     expect(localStorage.getItem('scambrake_theme')).toBe('light');
   });
+
+  it('renders structured site footer with working tool links, emergency helpline, and disclaimer', () => {
+    window.scrollTo = vi.fn();
+    render(<App />);
+
+    const footer = screen.getByRole('contentinfo');
+    expect(footer).toHaveTextContent('Verification');
+    expect(footer).toHaveTextContent('Community & Family');
+    expect(footer).toHaveTextContent('24/7 Emergency Help');
+    expect(footer).toHaveTextContent('ScamBrake is an AI aid, not a legal verdict. When in doubt, call 1930.');
+
+    const footerHelpline = footer.querySelector('a[href="tel:1930"]');
+    expect(footerHelpline).toHaveTextContent('Helpline 1930');
+    const footerPortal = footer.querySelector('a[href="https://cybercrime.gov.in"]');
+    expect(footerPortal).toHaveAttribute('target', '_blank');
+
+    // Clicking a footer link navigates to that section
+    const footerVerificationNav = screen.getByRole('navigation', {
+      name: /Footer verification links/i,
+    });
+    const checkNumberBtn = Array.from(footerVerificationNav.querySelectorAll('button')).find(
+      (b) => b.textContent?.trim() === 'Check a Number'
+    );
+    expect(checkNumberBtn).toBeDefined();
+    fireEvent.click(checkNumberBtn as HTMLButtonElement);
+    expect(
+      screen.getByRole('heading', { name: /Check a Number, UPI ID, or Link/i })
+    ).toBeInTheDocument();
+
+    const footerCommunityNav = screen.getByRole('navigation', {
+      name: /Footer community links/i,
+    });
+    const staySafeBtn = Array.from(footerCommunityNav.querySelectorAll('button')).find(
+      (b) => b.textContent?.trim() === 'Stay Safe'
+    );
+    expect(staySafeBtn).toBeDefined();
+    fireEvent.click(staySafeBtn as HTMLButtonElement);
+    expect(
+      screen.getByRole('heading', { name: /Stay Safe: Simple Rules for Everyday Protection/i })
+    ).toBeInTheDocument();
+  });
 });
 

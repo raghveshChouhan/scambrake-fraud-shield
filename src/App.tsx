@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { SiteFooter } from './components/SiteFooter';
 import { Toast } from './components/Toast';
 import { TopNav } from './components/TopNav';
 import { ScamStoreProvider } from './context/ScamStoreContext';
@@ -84,27 +85,7 @@ function ScamBrakeShell() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-auto transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-          <p>ScamBrake is an AI aid, not a legal verdict. When in doubt, call 1930.</p>
-          <div className="flex items-center gap-4">
-            <a
-              href="tel:1930"
-              className="font-semibold text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
-            >
-              Helpline 1930
-            </a>
-            <a
-              href="https://cybercrime.gov.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
-            >
-              cybercrime.gov.in
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter onNavigate={navigateTo} />
 
       <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
